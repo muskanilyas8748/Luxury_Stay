@@ -1,0 +1,755 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: min(850px, 100svh);
+  min-height: 680px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  color: var(--hero-ivory);
+  background: var(--hero-black);
+}
+
+.sceneContainer {
+  position: absolute;
+  inset: 0;
+  z-index: -5;
+  overflow: hidden;
+}
+
+.scene {
+  position: absolute;
+  inset: -2%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.08);
+  filter: brightness(0.82) saturate(0.88);
+  transition:
+    opacity 1.8s cubic-bezier(.22, .61, .36, 1),
+    filter 1.8s ease;
+  will-change: opacity;
+}
+
+.activeScene {
+  opacity: 1;
+  filter: brightness(0.9) saturate(0.96);
+  animation: cinematicZoom 8s ease both;
+}
+
+@keyframes cinematicZoom {
+  from {
+    transform: scale(1.08);
+  }
+
+  to {
+    transform: scale(1.025);
+  }
+}
+
+.darkOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  background: var(--hero-black);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.leftGradient {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--hero-black) 82%, transparent) 0%,
+    color-mix(in srgb, var(--hero-black) 62%, transparent) 30%,
+    color-mix(in srgb, var(--hero-black) 25%, transparent) 55%,
+    transparent 78%
+  );
+}
+
+.bottomGradient {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+
+  background: linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--hero-black) 95%, transparent) 0%,
+    color-mix(in srgb, var(--hero-black) 50%, transparent) 16%,
+    transparent 48%,
+    color-mix(in srgb, var(--hero-black) 18%, transparent) 100%
+  );
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at 68% 45%,
+    transparent 32%,
+    color-mix(in srgb, var(--hero-black) 38%, transparent) 100%
+  );
+}
+
+.contentWrapper {
+  position: relative;
+  z-index: 4;
+  width: min(1380px, 90%);
+  margin: 0 auto;
+  padding: 18px 42px;
+}
+
+.content {
+  width: min(760px, 76%);
+  padding: 24px 0;
+  animation: contentReveal 0.85s ease both;
+}
+
+@keyframes contentReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-bottom: 25px;
+  color: var(--hero-champagne);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.eyebrowLine {
+  flex-shrink: 0;
+  width: 42px;
+  height: 1px;
+  background: var(--hero-champagne);
+}
+
+.heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 14px;
+
+  max-width: 750px;
+  margin: 0;
+  color: var(--hero-ivory);
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 400;
+  line-height: 1.24;
+  word-spacing: 3px;
+  text-wrap: balance;
+}
+
+.sharedInitial {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: stretch;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--hero-champagne);
+  font-size: 2.85em;
+  font-weight: 500;
+  line-height: 0.9;
+}
+
+.headingTitle {
+  grid-column: 2;
+  grid-row: 1;
+  display: block;
+  min-width: 0;
+}
+
+.highlight {
+  grid-column: 2;
+  grid-row: 2;
+  display: block;
+  min-width: 0;
+
+  color: var(--hero-champagne);
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.description {
+  width: 80%;
+  max-width: 690px;
+  margin: 22px 0 0;
+  color: var(--hero-ivory);
+  opacity: 0.86;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: 0.3px;
+  word-spacing: 1.2px;
+  text-align: left;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 36px;
+  margin-top: 31px;
+}
+
+.primaryButton {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  padding: 7px 10px 7px 25px;
+
+  color: var(--hero-black);
+  background: var(--hero-gold-gradient);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+
+  border: 1px solid var(--hero-champagne);
+  box-shadow: 0 8px 28px color-mix(
+    in srgb,
+    var(--hero-bronze) 20%,
+    transparent
+  );
+
+  transition:
+    filter 0.3s ease,
+    transform 0.3s ease;
+}
+
+.primaryButton:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.buttonIcon {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+
+  color: var(--hero-ivory);
+  background: color-mix(
+    in srgb,
+    var(--hero-black) 22%,
+    transparent
+  );
+
+  font-size: 19px;
+  transition: transform 0.3s ease;
+}
+
+.primaryButton:hover .buttonIcon {
+  transform: translateX(3px);
+}
+
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+
+  color: var(--hero-ivory);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.secondaryButton:hover {
+  color: var(--hero-champagne);
+}
+
+.playIcon {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  padding-left: 2px;
+
+  color: var(--hero-champagne);
+  border: 1px solid var(--hero-champagne);
+  border-radius: 50%;
+  font-size: 9px;
+
+  transition:
+    color 0.3s ease,
+    background 0.3s ease;
+}
+
+.secondaryButton:hover .playIcon {
+  color: var(--hero-black);
+  background: var(--hero-champagne);
+}
+
+.signature {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 39px;
+
+  color: var(--hero-ivory);
+  opacity: 0.68;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2.3px;
+}
+
+.signatureLine {
+  width: 37px;
+  height: 1px;
+  flex-shrink: 0;
+  background: var(--hero-champagne);
+}
+
+.floatingInfo {
+  position: absolute;
+  right: 8%;
+  top: 43%;
+  z-index: 4;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+
+  padding: 5px 0 5px 24px;
+  border-left: 1px solid var(--hero-champagne);
+  color: var(--hero-ivory);
+}
+
+.infoNumber {
+  color: var(--hero-champagne);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.infoDivider {
+  width: 34px;
+  height: 1px;
+  background: var(--hero-bronze);
+}
+
+.infoText {
+  color: var(--hero-ivory);
+  opacity: 0.75;
+  font-size: 9px;
+  line-height: 1.9;
+  letter-spacing: 1.8px;
+}
+
+.floatingInfo strong {
+  color: var(--hero-champagne);
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.scrollCue {
+  position: absolute;
+  z-index: 8;
+  right: 7%;
+  bottom: 115px;
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  color: var(--hero-ivory);
+  opacity: 0.75;
+  text-decoration: none;
+  font-size: 9px;
+  letter-spacing: 2px;
+  writing-mode: vertical-rl;
+}
+
+.scrollArrow {
+  color: var(--hero-champagne);
+  font-size: 17px;
+  animation: scrollAnimation 1.8s ease infinite;
+}
+
+@keyframes scrollAnimation {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+.bottomBar {
+  position: absolute;
+  z-index: 8;
+  bottom: 32px;
+  left: max(5%, calc((100% - 1380px) / 2));
+  right: max(5%, calc((100% - 1380px) / 2));
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.slideInfo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.currentNumber {
+  color: var(--hero-champagne);
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.totalNumber {
+  color: var(--hero-ivory);
+  opacity: 0.6;
+  font-size: 10px;
+}
+
+.progressTrack {
+  width: 90px;
+  height: 2px;
+  overflow: hidden;
+
+  background: color-mix(
+    in srgb,
+    var(--hero-ivory) 28%,
+    transparent
+  );
+}
+
+.progressFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  background: var(--hero-champagne);
+  transform-origin: left;
+  animation: progressAnimation 7s linear both;
+}
+
+@keyframes progressAnimation {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.bottomLabel {
+  color: var(--hero-ivory);
+  opacity: 0.65;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.sliderControls {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.controlButton {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+
+  color: var(--hero-champagne);
+  background: color-mix(
+    in srgb,
+    var(--hero-purple) 35%,
+    transparent
+  );
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--hero-champagne) 48%,
+    transparent
+  );
+
+  border-radius: 50%;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  font-size: 18px;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.controlButton:hover {
+  color: var(--hero-black);
+  background: var(--hero-champagne);
+  border-color: var(--hero-champagne);
+}
+
+@media (max-width: 1000px) {
+  .contentWrapper {
+    width: 90%;
+  }
+
+  .content {
+    width: 76%;
+  }
+
+  .heading {
+    font-size: 45px;
+  }
+
+  .description {
+    max-width: 620px;
+  }
+
+  .floatingInfo {
+    right: 4%;
+  }
+
+  .bottomBar {
+    left: 5%;
+    right: 5%;
+  }
+
+  .scrollCue {
+    right: 4%;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    height: 900px;
+    min-height: 100svh;
+    max-height: 1000px;
+    align-items: flex-start;
+  }
+
+  .scene {
+    background-position: 65% center;
+  }
+
+  .leftGradient {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--hero-black) 93%, transparent) 0%,
+      color-mix(in srgb, var(--hero-purple) 76%, transparent) 100%
+    );
+  }
+
+  .bottomGradient {
+    background: linear-gradient(
+      0deg,
+      var(--hero-black) 0%,
+      color-mix(in srgb, var(--hero-black) 45%, transparent) 40%,
+      transparent 100%
+    );
+  }
+
+  .contentWrapper {
+    width: 86%;
+    padding-top: 126px;
+  }
+
+  .content {
+    width: 100%;
+    padding: 18px 0;
+  }
+
+  .eyebrow {
+    gap: 12px;
+    margin-bottom: 22px;
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .eyebrowLine {
+    width: 29px;
+  }
+
+  .heading {
+    font-size: 36px;
+    line-height: 1.25;
+    column-gap: 11px;
+    word-spacing: 2px;
+  }
+
+  .sharedInitial {
+    font-size: 1.65em;
+  }
+
+  .description {
+    max-width: 100%;
+    margin-top: 19px;
+    font-size: 13px;
+    line-height: 1.85;
+    letter-spacing: 0.2px;
+    word-spacing: 0.8px;
+  }
+
+  .actions {
+    gap: 23px;
+    margin-top: 26px;
+  }
+
+  .primaryButton {
+    min-height: 46px;
+    gap: 14px;
+    padding-left: 16px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .buttonIcon {
+    width: 33px;
+    height: 33px;
+  }
+
+  .secondaryButton {
+    gap: 11px;
+    font-size: 10px;
+  }
+
+  .playIcon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .signature {
+    margin-top: 29px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .floatingInfo,
+  .scrollCue {
+    display: none;
+  }
+
+  .bottomBar {
+    left: 22px;
+    right: 22px;
+    bottom: 25px;
+    gap: 12px;
+  }
+
+  .bottomLabel {
+    display: none;
+  }
+
+  .currentNumber {
+    font-size: 16px;
+  }
+
+  .progressTrack {
+    width: 55px;
+  }
+
+  .controlButton {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero {
+    min-height: 720px;
+  }
+
+  .contentWrapper {
+    width: 88%;
+    padding-top: 114px;
+  }
+
+  .heading {
+    font-size: 32px;
+    column-gap: 10px;
+  }
+
+  .sharedInitial {
+    font-size: 1.55em;
+  }
+
+  .description {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .actions {
+    gap: 17px;
+  }
+
+  .primaryButton {
+    padding-left: 13px;
+    font-size: 8px;
+  }
+
+  .secondaryButton {
+    font-size: 9px;
+  }
+
+  .signature {
+    font-size: 7px;
+    letter-spacing: 1.2px;
+  }
+
+  .bottomBar {
+    left: 18px;
+    right: 18px;
+  }
+
+  .controlButton {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .content,
+  .progressFill,
+  .scrollArrow {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .activeScene {
+    transform: none;
+  }
+}

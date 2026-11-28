@@ -1,0 +1,65 @@
+.badge {
+  --tone: var(--champagne-gold);
+  --tone-bg: rgb(var(--champagne-rgb) / 0.12);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 13px 4px 12px;
+
+  font-family: var(--font-body);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-wide);
+  line-height: 1.5;
+  white-space: nowrap;
+
+  color: var(--tone);
+  background: var(--tone-bg);
+  border: 1px solid color-mix(in srgb, var(--tone) 38%, transparent);
+  border-radius: 0;
+}
+
+.badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 0;
+  background: var(--tone);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone) 22%, transparent);
+}
+
+.priority {
+  padding-left: 13px;
+}
+
+.badge[data-tone="warn"] { --tone: var(--champagne-gold); --tone-bg: var(--warning-bg); }
+.badge[data-tone="info"] { --tone: #d9bf9c; --tone-bg: var(--info-bg); }
+.badge[data-tone="gold"] { --tone: var(--warm-ivory); --tone-bg: rgb(var(--gold-rgb) / 0.3); }
+.badge[data-tone="ok"] { --tone: var(--success); --tone-bg: var(--success-bg); }
+.badge[data-tone="bad"] { --tone: #e08583; --tone-bg: var(--danger-bg); }
+.badge[data-tone="muted"] { --tone: var(--text-muted); --tone-bg: rgb(var(--champagne-rgb) / 0.06); }
+
+.badge[data-live="true"] i {
+  animation: livePulse 1.8s ease-in-out infinite;
+}
+
+.badge[data-alarm="true"] {
+  animation: alarmGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone) 22%, transparent); }
+  50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--tone) 0%, transparent); }
+}
+
+@keyframes alarmGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(192 97 95 / 0); }
+  50% { box-shadow: 0 0 18px 0 rgb(192 97 95 / 0.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge,
+  .badge i {
+    animation: none !important;
+  }
+}

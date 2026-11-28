@@ -1,0 +1,104 @@
+.logo {
+  --key-x: -6%;
+  --key-y: 0.19em;
+  --key-w: 0.36em;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  padding-top: 0.744em;
+  padding-bottom: 0.744em;
+  font: 500 var(--logo-size, 3rem) / 1 var(--font-display);
+  color: var(--logo-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo:hover {
+  color: var(--logo-ink);
+}
+
+.stay {
+  display: inline-block;
+  padding: 0 0.1em 0.12em 0.02em;
+  background: linear-gradient(100deg, var(--logo-s1), var(--logo-s2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.y {
+  position: relative;
+  display: inline;
+}
+
+.t {
+  position: relative;
+  display: inline;
+}
+
+.tag {
+  position: absolute;
+  left: var(--key-x);
+  top: calc(100% - var(--key-y) - 0.088em);
+  width: var(--key-w);
+  height: calc(var(--key-w) * 55 / 30);
+  overflow: visible;
+  transform-origin: 50% 12.5%;
+  -webkit-text-fill-color: initial;
+  animation: sway 4.5s ease-in-out infinite;
+}
+
+.tagBack {
+  z-index: -1;
+}
+
+.tw {
+  position: absolute;
+  left: calc(var(--key-x) + var(--key-w) + 0.04em);
+  top: calc(100% + 0.16em);
+  width: 0.11em;
+  height: 0.11em;
+  color: var(--logo-star);
+  -webkit-text-fill-color: initial;
+}
+
+.moon {
+  position: absolute;
+  left: 50%;
+  bottom: 0.8em;
+  width: 0.46em;
+  height: 0.46em;
+  margin-left: -0.12em;
+  transform: rotate(-12deg);
+  overflow: visible;
+  -webkit-text-fill-color: initial;
+}
+
+.zz {
+  position: absolute;
+  left: 50%;
+  bottom: 1.1em;
+  width: 0.3em;
+  height: 0.3em;
+  margin-left: 0.36em;
+  overflow: visible;
+  -webkit-text-fill-color: initial;
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag {
+    animation: none;
+  }
+}

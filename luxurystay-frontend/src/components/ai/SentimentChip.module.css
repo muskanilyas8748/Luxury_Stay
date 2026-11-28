@@ -1,0 +1,48 @@
+.wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.chip,
+.topic,
+.urgent {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+  animation: chipIn 0.4s var(--ease-spring) both;
+}
+
+.chip[data-sentiment="positive"] { color: #9ad3a9; background: rgb(127 168 139 / 0.16); border-color: rgb(127 168 139 / 0.4); }
+.chip[data-sentiment="negative"] { color: #f0a9a6; background: rgb(192 97 95 / 0.16); border-color: rgb(192 97 95 / 0.45); }
+.chip[data-sentiment="neutral"]  { color: var(--text-secondary); background: rgb(var(--champagne-rgb) / 0.1); border-color: var(--border-default); }
+.chip[data-sentiment="mixed"]    { color: #e9c88f; background: rgb(217 191 156 / 0.14); border-color: rgb(217 191 156 / 0.4); }
+
+.topic {
+  color: var(--text-muted);
+  background: rgb(255 255 255 / 0.04);
+  border-color: var(--border-subtle);
+}
+
+.urgent {
+  color: #fff;
+  background: var(--danger);
+  animation: chipIn 0.4s var(--ease-spring) both, urgentPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes chipIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes urgentPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(192 97 95 / 0.6); }
+  50% { box-shadow: 0 0 0 6px rgb(192 97 95 / 0); }
+}

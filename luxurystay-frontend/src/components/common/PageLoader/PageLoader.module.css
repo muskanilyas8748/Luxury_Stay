@@ -1,0 +1,160 @@
+.wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #0f0b10;
+  transition: opacity 0.6s ease;
+  animation: fadeIn 0.4s ease-out backwards;
+}
+
+.leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bg {
+  position: absolute;
+  inset: -4%;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(1.5) contrast(1.1);
+  animation: drift 20s ease-in-out infinite alternate;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(600px 420px at 50% 46%, rgb(142 100 64 / 0.2), transparent 70%),
+    radial-gradient(ellipse at center, rgb(29 18 31 / 0.35) 30%, rgb(15 11 16 / 0.85) 100%);
+}
+
+.center {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.92rem;
+}
+
+.spinner {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+}
+
+.glow {
+  position: absolute;
+  inset: -30%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(190 165 149 / 0.3), transparent 65%);
+  animation: breathe 2.6s ease-in-out infinite;
+}
+
+.ring,
+.ringSoft {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.ring {
+  border: 2px solid rgb(190 165 149 / 0.15);
+  border-top-color: #e3d0c4;
+  border-right-color: #bea595;
+  filter: drop-shadow(0 0 6px rgb(190 165 149 / 0.6));
+  animation: spin 1.3s cubic-bezier(0.5, 0.15, 0.5, 0.85) infinite;
+}
+
+.ringSoft {
+  inset: 12px;
+  border: 1px solid rgb(190 165 149 / 0.12);
+  border-bottom-color: #8e6440;
+  animation: spin 2.2s linear infinite reverse;
+}
+
+.gem {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  filter: drop-shadow(0 0 8px rgb(190 165 149 / 0.55));
+  animation: pulse 2.6s ease-in-out infinite;
+}
+
+.text {
+  font-family: var(--font-display, "Cormorant Garamond", serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-transform: uppercase;
+  background: linear-gradient(110deg, #8e6440 0%, #bea595 30%, #f4e8de 50%, #bea595 70%, #8e6440 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: sheen 2.4s linear infinite;
+}
+
+.bar {
+  position: relative;
+  width: min(200px, 56vw);
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(190 165 149 / 0.16);
+}
+
+.barFill,
+.barTimed {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8e6440, #bea595, #f4e8de);
+  box-shadow: 0 0 10px rgb(190 165 149 / 0.7);
+}
+
+.barFill {
+  width: 40%;
+  animation: slide 1.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+.barTimed {
+  width: 100%;
+  transform-origin: left;
+  animation: fill linear forwards;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes drift {
+  from { transform: scale(1.03) translate3d(-1%, -0.5%, 0); }
+  to { transform: scale(1.1) translate3d(1%, 0.5%, 0); }
+}
+@keyframes breathe {
+  0%, 100% { opacity: 0.5; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+@keyframes sheen { to { background-position: -220% 0; } }
+@keyframes slide {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(260%); }
+}
+@keyframes fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg, .glow, .gem, .text { animation: none; }
+  .ring, .ringSoft { animation-duration: 6s; }
+}

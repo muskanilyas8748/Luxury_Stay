@@ -1,0 +1,53 @@
+.card {
+  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%; --ts: 1;
+  position: relative;
+  margin: 0;
+  padding: 1.8rem 1.68rem 1.2rem;
+  border-radius: 0;
+  font-family: var(--font-body, "Inter", system-ui, sans-serif);
+  color: #e3d0c4;
+  background: linear-gradient(150deg, rgba(29, 18, 31, 0.72), rgba(26, 18, 24, 0.8));
+  border: 1px solid rgba(190, 165, 149, 0.22);
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(227, 208, 196, 0.08);
+  backdrop-filter: blur(12px);
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--ts));
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+}
+.card:hover { box-shadow: 0 34px 60px -24px rgba(0, 0, 0, 0.9), 0 0 40px -14px rgba(142, 100, 64, 0.5); }
+.glare {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at var(--gx) var(--gy), rgba(227, 208, 196, 0.13), transparent 55%);
+  transition: opacity 0.3s ease;
+}
+.card:hover .glare { opacity: 1; }
+
+.head { margin-bottom: 1rem; }
+.title {
+  margin: 0;
+  font-family: var(--font-heading, "Cormorant Garamond", Georgia, serif);
+  font-size: 1.5rem; font-weight: 600; letter-spacing: 0.01em;
+}
+.subtitle { margin: 0.25rem 0 0; font-size: 0.82rem; color: rgba(190, 165, 149, 0.8); }
+
+.plot { position: relative; width: 100%; }
+.plot svg { display: block; overflow: visible; }
+.grid { stroke: rgba(190, 165, 149, 0.12); stroke-dasharray: 3 6; }
+.tick { fill: rgba(190, 165, 149, 0.75); font-size: 11px; transition: fill 0.2s ease; }
+.tickOn { fill: #e3d0c4; font-weight: 700; }
+.value { fill: #f6e9de; font-size: 12px; font-weight: 700; }
+
+.bar { cursor: pointer; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+.shimmer {
+  height: 100%; border-radius: 0;
+  background: linear-gradient(90deg, rgba(190, 165, 149, 0.06) 25%, rgba(190, 165, 149, 0.18) 50%, rgba(190, 165, 149, 0.06) 75%);
+  background-size: 200% 100%; animation: shimmer 1.4s linear infinite;
+}
+.empty { display: grid; place-items: center; height: 100%; margin: 0; color: rgba(190, 165, 149, 0.7); }
+
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transform: none; transition: none; }
+  .bar { transition: none; }
+}

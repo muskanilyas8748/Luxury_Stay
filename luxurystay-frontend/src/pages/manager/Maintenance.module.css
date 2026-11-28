@@ -1,0 +1,28 @@
+.stack {
+  display: grid;
+  line-height: 1.4;
+}
+.stack strong {
+  color: var(--text-strong);
+  font-weight: var(--fw-medium);
+}
+.stack small {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+.muted {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+.footnote {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-5) 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+.footnote svg {
+  color: var(--bronze-gold);
+}

@@ -1,0 +1,125 @@
+.shell {
+  --mx: 50vw;
+  --my: 30vh;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  isolation: isolate;
+  background: #1d1419;
+}
+
+
+
+.background {
+  position: fixed;
+  inset: 0;
+
+  z-index: -1;
+  pointer-events: none;
+
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+
+
+.spotlight {
+  position: fixed;
+  inset: 0;
+
+  z-index: 0;
+  pointer-events: none;
+
+  background: radial-gradient(
+    480px circle at var(--mx) var(--my),
+    rgb(var(--gold-rgb) / 0.07),
+    transparent 72%
+  );
+
+  mix-blend-mode: screen;
+}
+
+
+
+.main {
+  position: relative;
+  z-index: 1;
+
+  flex: 1 0 auto;
+  outline: none;
+}
+
+.offset {
+  padding-top: var(--navbar-h);
+}
+
+
+
+.view {
+  animation: pageReveal 0.55s ease both;
+}
+
+@keyframes pageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+@media (max-width: 768px) {
+  .background {
+    background-attachment: scroll;
+    background-position: center;
+  }
+}
+
+
+
+@media (hover: none), (pointer: coarse) {
+  .spotlight {
+    display: none;
+  }
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  .view {
+    animation: none;
+  }
+
+  .spotlight {
+    display: none;
+  }
+}
+
+
+
+@media print {
+  .background,
+  .spotlight {
+    display: none;
+  }
+
+  .view {
+    animation: none;
+  }
+
+  .shell {
+    background: #fff;
+  }
+}

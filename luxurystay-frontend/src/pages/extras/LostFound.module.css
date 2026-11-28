@@ -1,0 +1,32 @@
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: var(--space-4); }
+.card {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding: var(--space-5);
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  background: linear-gradient(160deg, rgb(var(--brown-rgb) / 0.62), rgb(var(--black-rgb) / 0.82));
+  box-shadow: var(--shadow-sm), var(--shadow-inset);
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+  animation: in 0.6s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i) * 60ms);
+}
+@keyframes in { from { opacity: 0; transform: translateY(18px) scale(0.98); } }
+.card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--champagne-gold); transition: width var(--transition-base); }
+.card[data-status="claimed"]::before { background: var(--success); }
+.card[data-status="returned"]::before { background: var(--info); }
+.card[data-status="disposed"]::before { background: var(--text-disabled); }
+.card:hover { transform: translateY(-5px); border-color: var(--border-gold); box-shadow: var(--shadow-md); }
+.card:hover::before { width: 6px; }
+.card header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-3); }
+.card h3 { margin: 0; color: var(--text-strong); font-family: var(--font-display); font-size: var(--fs-md); font-weight: var(--fw-medium); line-height: 1.2; }
+.icon { display: grid; place-items: center; width: 46px; height: 46px; color: var(--champagne-gold); border: 1px solid var(--border-default); background: rgb(var(--gold-rgb) / 0.12); transition: transform var(--transition-base); }
+.card:hover .icon { transform: rotate(-8deg) scale(1.08); }
+.desc { margin: 0; color: var(--text-secondary); font-size: var(--fs-sm); line-height: 1.55; }
+.meta { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-xs); }
+.meta li { display: flex; align-items: center; gap: 8px; }
+.card footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--border-subtle); }
+.spacer { flex: 1; }
+@media (prefers-reduced-motion: reduce) { .card { animation: none; } }

@@ -1,0 +1,238 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap");
+
+:root {
+  color-scheme: dark;
+
+  --midnight-purple: #1D121F;
+  --black-bg: #0f0b10;
+  --dark-brown: #2c2226;
+  --warm-brown: #604b43;
+  --bronze-gold: #8e6440;
+  --champagne-gold: #bea595;
+  --warm-ivory: #e3d0c4;
+
+  --purple-deep: #1D121F;
+  --purple-soft: #1D121F;
+  --gold-highlight: #f4e8de;
+  --gold-shadow: #5c3f27;
+
+  --gold-rgb: 142 100 64;
+  --champagne-rgb: 190 165 149;
+  --ivory-rgb: 227 208 196;
+  --purple-rgb: 29 18 31;
+  --black-rgb: 15 11 16;
+  --brown-rgb: 44 34 38;
+
+  --bg-base: var(--black-bg);
+  --bg-sunken: #0a070b;
+  --bg-raised: #171116;
+  --surface-1: var(--dark-brown);
+  --surface-2: #372c31;
+  --surface-3: #43363b;
+
+  --glass-bg: rgb(var(--brown-rgb) / 0.55);
+  --glass-bg-strong: rgb(29 18 31 / 0.78);
+  --glass-border: rgb(var(--champagne-rgb) / 0.16);
+
+  --overlay-scrim: rgb(10 5 12 / 0.72);
+
+  --border-subtle: rgb(var(--champagne-rgb) / 0.1);
+  --border-default: rgb(var(--champagne-rgb) / 0.2);
+  --border-strong: rgb(var(--champagne-rgb) / 0.38);
+  --border-gold: rgb(var(--gold-rgb) / 0.65);
+
+  --text-primary: var(--warm-ivory);
+  --text-strong: var(--gold-highlight);
+  --text-secondary: var(--champagne-gold);
+  --text-muted: #9c8578;
+  --text-disabled: #6e5d55;
+  --text-on-gold: var(--midnight-purple);
+
+  --success: #7fa88b;
+  --warning: var(--champagne-gold);
+  --danger: #c0615f;
+  --info: #d9bf9c;
+
+  --success-bg: rgb(127 168 139 / 0.14);
+  --warning-bg: rgb(var(--champagne-rgb) / 0.14);
+  --danger-bg: rgb(192 97 95 / 0.14);
+  --info-bg: rgb(217 191 156 / 0.14);
+
+  --gradient-gold: linear-gradient(
+    135deg,
+    #bea595 0%,
+    #e3d0c4 42%,
+    #bea595 68%,
+    #a98b73 100%
+  );
+
+  --gradient-gold-text: linear-gradient(
+    110deg,
+    #8e6440 0%,
+    #bea595 30%,
+    #f4e8de 50%,
+    #bea595 70%,
+    #8e6440 100%
+  );
+  --gradient-gold-border: linear-gradient(
+    145deg,
+    rgb(var(--ivory-rgb) / 0.75),
+    rgb(var(--gold-rgb) / 0.35) 40%,
+    rgb(var(--champagne-rgb) / 0.12) 60%,
+    rgb(var(--gold-rgb) / 0.7)
+  );
+  --gradient-midnight: linear-gradient(
+    160deg,
+    var(--midnight-purple) 0%,
+    var(--purple-deep) 45%,
+    var(--black-bg) 100%
+  );
+  --gradient-velvet: radial-gradient(
+    120% 120% at 20% 0%,
+    var(--purple-soft) 0%,
+    var(--midnight-purple) 45%,
+    var(--purple-deep) 100%
+  );
+  --gradient-surface: linear-gradient(
+    150deg,
+    rgb(var(--brown-rgb) / 0.9) 0%,
+    rgb(23 17 22 / 0.95) 100%
+  );
+  --gradient-fade-bottom: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgb(var(--black-rgb) / 0.85) 100%
+  );
+
+  --noise-url: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+
+  --font-display: "Cormorant Garamond", "Playfair Display", "Times New Roman",
+    Georgia, serif;
+  --font-body: "Jost", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --fs-2xs: 0.75rem;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1.0625rem;
+  --fs-md: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --fs-lg: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --fs-xl: clamp(1.75rem, 1.45rem + 1.4vw, 2.5rem);
+  --fs-2xl: clamp(2.25rem, 1.7rem + 2.6vw, 3.75rem);
+  --fs-3xl: clamp(2.75rem, 1.9rem + 4vw, 5rem);
+  --fs-display: clamp(3.25rem, 2rem + 6.5vw, 7.5rem);
+
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --lh-tight: 1.05;
+  --lh-heading: 1.15;
+  --lh-snug: 1.35;
+  --lh-body: 1.7;
+
+  --ls-tight: -0.02em;
+  --ls-normal: 0;
+  --ls-wide: 0.04em;
+  --ls-wider: 0.12em;
+
+  --space-1: 0.25rem;
+  --space-2: 0.625rem;
+  --space-3: 0.95rem;
+  --space-4: 1.25rem;
+  --space-5: 1.6rem;
+  --space-6: 1.9rem;
+  --space-8: 2.5rem;
+  --space-10: 3.1rem;
+  --space-12: 3.75rem;
+  --space-16: 4.75rem;
+  --space-20: 5.75rem;
+  --space-24: 6.75rem;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+  --radius-arch: 999px 999px 20px 20px;
+
+  --shadow-xs: 0 1px 2px rgb(8 3 10 / 0.5);
+  --shadow-sm: 0 4px 14px rgb(8 3 10 / 0.45);
+  --shadow-md: 0 12px 32px rgb(8 3 10 / 0.5);
+  --shadow-lg: 0 24px 60px rgb(8 3 10 / 0.58);
+  --shadow-xl: 0 40px 100px rgb(8 3 10 / 0.68);
+  --shadow-inset: inset 0 1px 0 rgb(var(--ivory-rgb) / 0.08);
+  --shadow-gold: 0 0 0 1px rgb(var(--gold-rgb) / 0.35),
+    0 10px 40px rgb(var(--gold-rgb) / 0.28);
+  --shadow-gold-lg: 0 0 0 1px rgb(var(--gold-rgb) / 0.45),
+    0 20px 70px rgb(var(--gold-rgb) / 0.34);
+  --shadow-purple-glow: 0 20px 80px rgb(29 18 31 / 0.55);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 640ms;
+  --dur-slower: 1000ms;
+
+  --transition-fast: var(--dur-fast) var(--ease-out);
+  --transition-base: var(--dur-base) var(--ease-out);
+  --transition-slow: var(--dur-slow) var(--ease-out-expo);
+
+  --perspective: 1200px;
+  --tilt-max: 9deg;
+
+  --container-max: 1280px;
+  --container-narrow: 860px;
+  --container-wide: 1480px;
+  --gutter: clamp(1.5rem, 5vw, 3.5rem);
+  --section-y: clamp(5rem, 10vw, 10rem);
+
+  --navbar-h: 80px;
+  --topbar-h: 72px;
+  --sidebar-w: 280px;
+  --sidebar-w-collapsed: 88px;
+
+  --focus-ring: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--champagne-gold);
+
+  --avatar-bg: var(--midnight-purple);
+  --avatar-ink: #f4e8de;
+  --avatar-ring: var(--champagne-gold);
+
+  --logo-ink: var(--warm-ivory);
+  --logo-s1: #f4e8de;
+  --logo-s2: #bea595;
+  --logo-moon: #e3d0c4;
+  --logo-eye: #1D121F;
+  --logo-cheek: #8e6440;
+  --logo-star: #bea595;
+  --logo-tagline: #bea595;
+  --logo-tagfill: #1D121F;
+  --logo-hole: #0f0b10;
+  --logo-tagkey: #e3d0c4;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-sidebar: 200;
+  --z-navbar: 300;
+  --z-dropdown: 400;
+  --z-overlay: 500;
+  --z-modal: 600;
+  --z-toast: 700;
+  --z-grain: 800;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --navbar-h: 68px;
+    --topbar-h: 64px;
+    --fs-base: 1rem;
+  }
+}

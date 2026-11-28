@@ -1,0 +1,50 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--border-gold);
+  color: var(--text-strong);
+  background: linear-gradient(120deg, rgb(var(--gold-rgb) / 0.28), rgb(var(--gold-rgb) / 0.08));
+  background-size: 200% 100%;
+  cursor: pointer;
+  transition: transform 200ms var(--ease-spring), box-shadow 200ms;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgb(var(--gold-rgb) / 0.3);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.btn[data-loading="true"] {
+  animation: wash 1.2s linear infinite;
+}
+
+.icon {
+  display: inline-block;
+  color: var(--champagne-gold);
+  animation: spark 2.2s ease-in-out infinite;
+}
+
+@keyframes spark {
+  0%, 100% { transform: rotate(0) scale(1); }
+  50% { transform: rotate(180deg) scale(1.25); }
+}
+
+@keyframes wash {
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .icon { animation: none !important; }
+}

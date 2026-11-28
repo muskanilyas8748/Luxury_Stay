@@ -1,0 +1,611 @@
+.section {
+  --contact-gold: var(--bronze-gold);
+  --contact-champagne: var(--champagne-gold);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(5rem, 8vw, 7rem) 29px;
+  background: var(--bg-primary);
+}
+
+.backgroundGlow {
+  position: absolute;
+  top: 5%;
+  right: -180px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: rgba(var(--gold-rgb), 0.045);
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.backgroundPattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.018;
+  pointer-events: none;
+  z-index: -1;
+  background-image: radial-gradient(
+    rgba(var(--gold-rgb), 0.8) 0.7px,
+    transparent 0.7px
+  );
+  background-size: 25px 25px;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.headingArea {
+  max-width: 700px;
+  margin: 0 auto 4rem;
+  text-align: center;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  color: var(--contact-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.eyebrowLine {
+  width: 30px;
+  height: 1px;
+  background: var(--contact-gold);
+  opacity: 0.65;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.sectionDescription {
+  max-width: 570px;
+  margin: 18px auto 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 31px;
+  align-items: stretch;
+}
+
+.hotelCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 390px;
+  padding: clamp(28px, 4vw, 42px);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg, 20px);
+  background: var(--contact-card-bg, var(--bg-secondary));
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.hotelCard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(var(--gold-rgb), 0.35);
+}
+
+.hotelCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.hotelBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--contact-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hotelBadge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--contact-gold);
+}
+
+.cardNumber {
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+  opacity: 0.6;
+}
+
+.hotelContent {
+  position: relative;
+  z-index: 1;
+  margin: 55px 0;
+}
+
+.hotelAccent {
+  display: block;
+  width: 38px;
+  height: 2px;
+  margin-bottom: 23px;
+  background: var(--contact-gold);
+}
+
+.hotelOverline {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.hotelName {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+.hotelDivider {
+  width: 100%;
+  height: 1px;
+  margin: 24px 0;
+  background: var(--border-subtle);
+}
+
+.hotelDescription {
+  max-width: 350px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.hotelCardBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.hotelTrust {
+  color: var(--text-secondary);
+  font-size: 11px;
+  letter-spacing: 0.4px;
+}
+
+.hotelDecoration {
+  position: absolute;
+  right: -45px;
+  bottom: -65px;
+  width: 210px;
+  height: 210px;
+  border: 1px solid rgba(var(--gold-rgb), 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hotelDecoration::before,
+.hotelDecoration::after {
+  position: absolute;
+  content: "";
+  border: 1px solid rgba(var(--gold-rgb), 0.1);
+  border-radius: 50%;
+}
+
+.hotelDecoration::before {
+  inset: 18px;
+}
+
+.hotelDecoration::after {
+  inset: 38px;
+}
+
+.detailsPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(25px, 4vw, 40px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg, 20px);
+  background: var(--bg-secondary);
+}
+
+.detailsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.detailsEyebrow {
+  margin: 0 0 9px;
+  color: var(--contact-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.detailsTitle {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-weight: 500;
+}
+
+.detailsIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 45px;
+  height: 45px;
+  border: 1px solid rgba(var(--gold-rgb), 0.25);
+  border-radius: 50%;
+  color: var(--contact-gold);
+  font-size: 18px;
+}
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contactCard {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  background: var(--bg-primary);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.contactCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(var(--gold-rgb), 0.4);
+  background: var(--contact-card-bg, var(--bg-secondary));
+}
+
+.contactIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: rgba(var(--gold-rgb), 0.09);
+  color: var(--contact-gold);
+  font-size: 18px;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.contactCard:hover .contactIcon {
+  background: var(--contact-gold);
+  color: #fff;
+}
+
+.contactInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.contactLabel {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.contactValue {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  transition: color 0.25s ease;
+}
+
+.contactCard:hover .contactValue {
+  color: var(--contact-gold);
+}
+
+.contactDescription {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.contactArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 17px;
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+
+.contactCard:hover .contactArrow {
+  transform: translateX(3px);
+  color: var(--contact-gold);
+}
+
+.detailsFooter {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 24px;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.footerDot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--contact-gold);
+}
+
+.loadingState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.detailsLoading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 220px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.loader {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(var(--gold-rgb), 0.2);
+  border-top-color: var(--contact-gold);
+  border-radius: 50%;
+  animation: contactSpin 0.8s linear infinite;
+}
+
+@keyframes contactSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.errorState,
+.emptyState {
+  padding: 26px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.errorState {
+  border-color: rgba(190, 75, 75, 0.2);
+}
+
+.bottomSignature {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 55px;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.signatureLine {
+  width: 35px;
+  height: 1px;
+  background: var(--contact-gold);
+  opacity: 0.55;
+}
+
+@media (max-width: 900px) {
+  .mainGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+
+  .hotelCard {
+    min-height: 400px;
+  }
+
+  .detailsPanel {
+    padding: 30px;
+  }
+
+  .contactCard {
+    gap: 14px;
+    padding: 17px;
+  }
+}
+
+@media (max-width: 680px) {
+  .section {
+    padding: 5.4rem 22px;
+  }
+
+  .headingArea {
+    margin-bottom: 2.7rem;
+  }
+
+  .sectionTitle {
+    font-size: clamp(2.2rem, 9vw, 3rem);
+    letter-spacing: -0.8px;
+  }
+
+  .sectionDescription {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .mainGrid {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+
+  .hotelCard {
+    min-height: 340px;
+    padding: 32px;
+  }
+
+  .hotelContent {
+    margin: 45px 0;
+  }
+
+  .hotelName {
+    font-size: 2.4rem;
+  }
+
+  .detailsPanel {
+    padding: 30px 24px;
+  }
+
+  .detailsHeader {
+    margin-bottom: 23px;
+  }
+
+  .contactCard {
+    padding: 18px;
+  }
+
+  .bottomSignature {
+    margin-top: 38px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+}
+
+@media (max-width: 380px) {
+  .section {
+    padding-right: 17px;
+    padding-left: 17px;
+  }
+
+  .hotelCard {
+    padding: 26px;
+  }
+
+  .detailsPanel {
+    padding: 25px 18px;
+  }
+
+  .contactCard {
+    gap: 13px;
+    padding: 14px;
+  }
+
+  .contactIcon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .contactValue {
+    font-size: 12px;
+  }
+}
+
+@media (hover: none) {
+  .hotelCard:hover,
+  .contactCard:hover {
+    transform: none;
+  }
+
+  .contactCard:hover .contactIcon {
+    background: rgba(var(--gold-rgb), 0.09);
+    color: var(--contact-gold);
+  }
+
+  .contactCard:hover .contactValue {
+    color: var(--text-primary);
+  }
+
+  .contactCard:hover .contactArrow {
+    transform: none;
+    color: var(--text-muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotelCard,
+  .contactCard,
+  .contactIcon,
+  .contactValue,
+  .contactArrow,
+  .loader {
+    animation: none;
+    transition: none;
+  }
+}

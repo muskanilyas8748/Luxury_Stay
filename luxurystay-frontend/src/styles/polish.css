@@ -1,0 +1,38 @@
+img {
+  animation: polishFade 0.7s var(--ease-out) backwards;
+}
+
+tbody tr {
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+tbody tr:hover {
+  background-color: rgb(var(--champagne-rgb) / 0.05);
+}
+
+:where(button:not(:disabled), [role="button"]):active {
+  transform: scale(0.97);
+}
+:where(button, [role="button"]) {
+  transition-property: transform, background-color, border-color, color, box-shadow, opacity;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-out);
+}
+
+:where(p, li, td) > a:not([class]) {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size var(--dur-base) var(--ease-out), color var(--transition-fast);
+}
+:where(p, li, td) > a:not([class]):hover {
+  background-size: 100% 1px;
+}
+
+input, textarea {
+  caret-color: var(--champagne-gold);
+}
+
+@keyframes polishFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

@@ -1,0 +1,216 @@
+.robot {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 16px 22px rgb(10 4 24 / 0.45));
+}
+
+.robot * {
+  transform-box: fill-box;
+}
+
+/* ---------- float + head tilt ---------- */
+.float {
+  animation: lumiFloat 4s ease-in-out infinite;
+}
+
+.head {
+  transform-origin: 50% 90%;
+  animation: lumiTilt 5.5s ease-in-out infinite;
+}
+
+@keyframes lumiFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes lumiTilt {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.shadow {
+  opacity: 0.22;
+  transform-origin: center;
+  animation: lumiShadow 4s ease-in-out infinite;
+}
+
+.shadowGlow {
+  transform-origin: center;
+  animation: lumiShadow 4s ease-in-out infinite;
+}
+
+@keyframes lumiShadow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.82); }
+}
+
+/* ---------- eyes ---------- */
+.eyesTrack {
+  transition: transform 140ms ease-out;
+}
+
+.eye {
+  transform-origin: center;
+  animation: lumiBlink 5s infinite;
+}
+
+.eye:nth-child(2) {
+  animation-delay: 0.02s;
+}
+
+@keyframes lumiBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+.eyeArcs {
+  animation: lumiEyeGlow 3s ease-in-out infinite;
+}
+
+@keyframes lumiEyeGlow {
+  0%, 100% { opacity: 0.88; }
+  50% { opacity: 1; }
+}
+
+.robot[data-mood="happy"] .eyeArcs {
+  animation: lumiHappy 0.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes lumiHappy {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3px) scale(1.1); }
+}
+
+.robot[data-mood="alert"] .eyeRound {
+  animation: lumiAlert 0.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes lumiAlert {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+/* ---------- mouth + thinking ---------- */
+.mouth {
+  transform-origin: center;
+  animation: lumiTalk 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes lumiTalk {
+  from { transform: scaleY(0.5); }
+  to { transform: scaleY(1.9); }
+}
+
+.thinkDots {
+  opacity: 0;
+}
+
+.thinkDots circle {
+  transform-origin: center;
+}
+
+.robot[data-mood="thinking"] .thinkDots {
+  opacity: 1;
+}
+
+.robot[data-mood="thinking"] .thinkDots circle {
+  animation: lumiDots 1s ease-in-out infinite;
+}
+
+.robot[data-mood="thinking"] .thinkDots circle:nth-child(2) { animation-delay: 0.15s; }
+.robot[data-mood="thinking"] .thinkDots circle:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes lumiDots {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* ---------- glows ---------- */
+.ear,
+.pad,
+.handRing,
+.neck,
+.halo {
+  animation: lumiPulse 2.6s ease-in-out infinite;
+}
+
+.pad:nth-of-type(2) { animation-delay: 0.4s; }
+
+@keyframes lumiPulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+.robot[data-mood="thinking"] .ear,
+.robot[data-mood="thinking"] .neck {
+  animation-duration: 0.8s;
+}
+
+.shine {
+  animation: lumiShine 6s ease-in-out infinite;
+}
+
+@keyframes lumiShine {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.5; }
+}
+
+/* ---------- arms ---------- */
+.armLeft {
+  transform-origin: 80% 5%;
+  animation: lumiArmLeft 4s ease-in-out infinite;
+}
+
+.armRight {
+  transform-origin: 10% 90%;
+  animation: lumiWave 1.3s ease-in-out infinite;
+}
+
+@keyframes lumiArmLeft {
+  0%, 100% { transform: rotate(2deg); }
+  50% { transform: rotate(-3deg); }
+}
+
+@keyframes lumiWave {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(12deg); }
+}
+
+.robot[data-mood="happy"] .armRight {
+  animation-duration: 0.7s;
+}
+
+.robot[data-mood="thinking"] .armRight,
+.robot[data-mood="talking"] .armRight {
+  animation-duration: 2.4s;
+}
+
+/* ---------- sparkles ---------- */
+.sparkle {
+  transform-origin: center;
+  animation: lumiSparkle 2.8s ease-in-out infinite;
+}
+
+.sparkle:nth-child(2) { animation-delay: 0.9s; }
+.sparkle:nth-child(3) { animation-delay: 1.8s; }
+
+@keyframes lumiSparkle {
+  0%, 100% { transform: scale(0.3) rotate(0); opacity: 0; }
+  50% { transform: scale(1.1) rotate(45deg); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot *,
+  .float,
+  .head,
+  .eye,
+  .armLeft,
+  .armRight {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .sparkle { opacity: 0.7; }
+}

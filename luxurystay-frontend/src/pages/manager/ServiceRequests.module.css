@@ -1,0 +1,29 @@
+.stack {
+  display: grid;
+  line-height: 1.4;
+}
+.stack strong {
+  color: var(--text-strong);
+  font-weight: var(--fw-medium);
+}
+.stack small {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-3) var(--space-5);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  border-radius: 0;
+  border: 1px solid var(--border-default);
+  background: rgb(var(--purple-rgb) / 0.4);
+}
+.notice svg {
+  flex: none;
+  color: var(--champagne-gold);
+}
