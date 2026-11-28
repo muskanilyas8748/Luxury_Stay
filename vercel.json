@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "luxurystay-backend": {
+      "root": "LuxuryStay-Backend",
+      "framework": "express"
+    },
+    "luxurystay-frontend": {
+      "root": "luxurystay-frontend",
+      "framework": "vite"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "luxurystay-backend" } },
+    { "source": "/(.*)", "destination": { "service": "luxurystay-frontend" } }
+  ]
+}
